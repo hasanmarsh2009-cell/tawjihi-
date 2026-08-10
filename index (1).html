@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
+  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
+  <script src="game.js"></script> <!-- state, loop, boot -->
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>نتائج التوجيهي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 نتيجة التوجيهي</h1>
+        <input type="text" id="searchInput" placeholder="أدخل رقم الجلوس">
+        <button onclick="searchStudent()">بحث</button>
+        <div id="result"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+// 🔑 معلومات الاتصال بقاعدة البيانات (استبدل القيم التالية)
+const supabaseUrl = 'https://bcoosbeidinimlicdqru.supabase.co';  // 👈 الصق رابط مشروعك هنا
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';  // 👈 الصق المفتاح العام هنا
+
+// 📡 دالة البحث عن الطالب
+async function searchStudent() {
+    const seatNumber = document.getElementById('searchInput').value.trim();
+    const resultDiv = document.getElementById('result');
+    
+    // التحقق من إدخال رقم الجلوس
+    if (!seatNumber) {
+        resultDiv.innerHTML = '⚠️ الرجاء إدخال رقم الجلوس';
+        return;
+    }
+    
+    // عرض رسالة "جاري البحث"
+    resultDiv.innerHTML = '⏳ جاري البحث...';
+    
+    try {
+        // 🔍 طلب البحث من قاعدة البيانات
+        const response = await fetch(`${supabaseUrl}/rest/v1/students?seat_number=eq.${seatNumber}&select=*`, {
+            headers: {
+                'apikey': supabaseKey,
+                'Authorization': `Bearer ${supabaseKey}`
+            }
+        });
+        
+        const data = await response.json();
+        
+        // ✅ عرض النتيجة إذا وجدت
+        if (data.length > 0) {
+            const student = data[0];
+            resultDiv.innerHTML = `
+                <h3>👤 ${student.name}</h3>
+                <p>📚 الفرع: ${student.branch || 'غير محدد'}</p>
+                <p>⭐ المعدل: ${student.average || 'غير متاح'}</p>
+                <p>🏆 الترتيب: ${student.overall_rank || 'غير متاح'}</p>
+            `;
+        } else {
+            resultDiv.innerHTML = '❌ رقم الجلوس غير موجود';
+        }
+    } catch (error) {
+        // ⚠️ معالجة الأخطاء
+        resultDiv.innerHTML = '⚠️ خطأ في الاتصال، حاول مرة أخرى';
+        console.error(error);
+    }
+}
