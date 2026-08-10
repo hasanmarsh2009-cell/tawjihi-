@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
+  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
+  <script src="game.js"></script> <!-- state, loop, boot -->
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>نتائج التوجيهي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 نتيجة التوجيهي</h1>
+        <input type="text" id="searchInput" placeholder="أدخل رقم الجلوس">
+        <button onclick="searchStudent()">بحث</button>
+        <div id="result"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+function searchStudent() {
+    let id = document.getElementById('searchInput').value;
+    // بيانات وهمية للتجربة (ستستبدلها بقاعدة البيانات لاحقاً)
+    let students = {
+        "1234": {name: "أحمد محمد", average: "98.5", rank: "15"},
+        "5678": {name: "سارة علي", average: "95.2", rank: "42"}
+    };
+    let result = students[id];
+    document.getElementById('result').innerHTML = result ? 
+        `<h3>👤 ${result.name}</h3><p>المعدل: ${result.average}</p><p>الترتيب: ${result.rank}</p>` :
+        "❌ رقم جلوس غير صحيح";
+}   

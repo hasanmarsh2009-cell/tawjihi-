@@ -1,0 +1,22 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #1a1a2e;
+}
+
+canvas {
+  display: block;
+  /* Pixel-perfect scaling — no blurry edges */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+body { background: #f0f4f8; font-family: Arial; }
+.container { max-width: 400px; margin: 50px auto; padding: 20px; background: white; border-radius: 15px; }
+input { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px; font-size: 18px; }
+button { width: 100%; padding: 12px; background: #2d89ef; color: white; border: none; border-radius: 8px; font-size: 18px; }
+#result { margin-top: 20px; padding: 15px; background: #e8f0fe; border-radius: 8px; }
